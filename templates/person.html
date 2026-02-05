@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  {% if person %}
+    {% set highlight = request.args.get('q','')|lower %}
+    <h3>Tasks for {{ person.name }}</h3>
+    <h5>Pending</h5>
+    <ul class="list-group mb-3">
+    {% for t in person.tasks if not t.done %}
+      {% set is_high = highlight and person.name.lower() == highlight %}
+      <li class="list-group-item d-flex justify-content-between align-items-start {% if is_high %}highlight{% endif %}">
+        <div>
+          <strong>{{ t.title }}</strong><br>
+          <small>{{ t.description or '' }} | Due: {% if t.due %}{{ t.due|timeago }}{% else %}No due{% endif %}</small>
+
+          {% if t.comments %}
+            <div class="mt-2 small text-muted">Comments:</div>
+            <ul class="list-unstyled ms-2">
+              {% for c in t.comments %}
+                <li class="comment"><strong>{{ c.author or 'Someone' }}:</strong> {{ c.text }} <small class="text-muted">{{ c.created_at|timeago }}</small></li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+
+          <form method="post" action="/task/{{ t.id }}/comment" class="mt-2">
+            <div class="input-group">
+              <input name="author" placeholder="name (optional)" class="form-control form-control-sm">
+              <input name="comment" placeholder="Add a comment" class="form-control form-control-sm">
+              <button class="btn btn-sm btn-outline-primary">Add</button>
+            </div>
+          </form>
+        </div>
+        <form method="post" action="/task/{{ t.id }}/done">
+          <button class="btn btn-success btn-sm">Mark done</button>
+        </form>
+      </li>
+    {% else %}
+      <li class="list-group-item">No pending tasks.</li>
+    {% endfor %}
+    </ul>
+
+    <h5>Recently Done</h5>
+    <ul class="list-group mb-3">
+    {% for t in person.tasks if t.done %}
+      {% set is_high = highlight and person.name.lower() == highlight %}
+      <li class="list-group-item {% if is_high %}highlight{% endif %}">
+        <strong>{{ t.title }}</strong> — {{ t.updated_at|timeago }}
+        {% if t.comments %}
+          <div class="mt-2 small text-muted">Comments:</div>
+          <ul class="list-unstyled ms-2">
+            {% for c in t.comments %}
+              <li class="comment"><strong>{{ c.author or 'Someone' }}:</strong> {{ c.text }} <small class="text-muted">{{ c.created_at|timeago }}</small></li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+        <form method="post" action="/task/{{ t.id }}/comment" class="mt-2">
+          <div class="input-group">
+            <input name="author" placeholder="name (optional)" class="form-control form-control-sm">
+            <input name="comment" placeholder="Add a comment" class="form-control form-control-sm">
+            <button class="btn btn-sm btn-outline-primary">Add</button>
+          </div>
+        </form>
+      </li>
+    {% else %}
+      <li class="list-group-item">No recent activity.</li>
+    {% endfor %}
+    </ul>
+
+  {% else %}
+    <h3>Create person "{{ name }}"</h3>
+    <form method="post" action="/person/create">
+      <input type="hidden" name="name" value="{{ name }}">
+      <button class="btn btn-primary">Create</button>
+    </form>
+  {% endif %}
+
+{% endblock %}

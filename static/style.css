@@ -1,0 +1,110 @@
+.root{box-sizing:border-box}
+:root{
+	--team: #FF549E;
+	--team-dark: #ad1657;
+	--bg: #f4f6f8;
+	--muted: #6b7280;
+	--card: #ffffff;
+}
+
+*{box-sizing:inherit}
+body{
+	background:var(--bg);
+	font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, 'Helvetica Neue', Arial;
+	color:#07211a;
+	margin:0;
+}
+
+.site-header{
+	background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.7));
+	padding:14px 18px;
+	border-radius:10px;
+	box-shadow:0 6px 18px rgba(3,10,8,0.04);
+}
+.brand h1{font-size:1.25rem;font-weight:600}
+.brand .muted{font-size:0.75rem;color:var(--muted)}
+.team-accent{color:var(--team)}
+.muted{color:var(--muted)}
+
+.search-input{width:220px;border-radius:999px}
+
+.btn{border-radius:8px}
+.btn-primary{background:var(--team);border-color:var(--team);color:#082307}
+.btn-primary:hover{background:var(--team-dark);border-color:var(--team-dark);color:#fff}
+.btn-outline-secondary{border-color:rgba(0,0,0,0.08); color:#0b2b22}
+
+.list-group{gap:10px}
+.list-group-item{
+	background:var(--card);
+	border:1px solid rgba(15,23,21,0.04);
+	padding:12px 14px;
+	border-radius:8px;
+}
+
+.list-group-item .small{color:var(--muted)}
+.highlight{background:rgba(37,255,13,0.09);border:1px solid rgba(37,255,13,0.12)}
+
+.comment{padding:6px 0;border-bottom:1px dashed rgba(0,0,0,0.04);font-size:0.9rem}
+.comment strong{margin-right:6px}
+
+.input-group input.form-control{border-radius:8px}
+
+/* Leaderboard */
+ul.leaderboard{list-style:none;padding:0;margin:0}
+ul.leaderboard li{padding:6px 0;color:#07311a}
+
+/* Responsiveness */
+@media(max-width:720px){
+	.search-input{width:100%;}
+	.site-header{flex-direction:column;gap:12px;align-items:stretch}
+	.site-header .d-flex{width:100%;justify-content:space-between}
+	.site-header .brand{order:0}
+	.site-header form{order:1;width:100%;display:flex}
+	.site-header form .search-input{flex:1;margin-right:10px}
+	.site-header a.btn{order:2}
+
+	/* make buttons and inputs larger and stacked for touch */
+	.list-group-item{padding:14px}
+	.list-group-item .input-group{display:flex;flex-direction:column;gap:8px}
+	.list-group-item .input-group input.form-control{width:100%;padding:10px}
+	.list-group-item .input-group .btn{width:100%}
+
+	/* claim/comment forms full width */
+	.input-group .form-control-sm{padding:8px}
+	.d-flex .btn{width:100%;margin-left:0}
+
+	/* board padding */
+	.container > .board{padding:12px}
+	.board-grid{background-size: 100% 48px, 48px 100%;padding:12px}
+}
+
+body::before{
+	content: '';
+	position: fixed;
+	inset: 0;
+	background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(250,251,252,0.95));
+	pointer-events: none;
+	z-index: -1;
+}
+
+/* subtle grid lines to suggest a board */
+.board-grid{
+	background-image: linear-gradient(rgba(0,0,0,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.02) 1px, transparent 1px);
+	background-size: 100% 36px, 36px 100%;
+	border-radius: 12px;
+	padding: 18px;
+}
+
+/* make content area look like clean whiteboard */
+.container > .board{
+	margin-top: 10px;
+	padding: 18px;
+	background: rgba(255,255,255,0.7);
+	border-radius: 12px;
+}
+
+/* reduce visual noise: compact actions */
+.d-flex .btn{padding:6px 10px;font-size:0.9rem}
+
+
+

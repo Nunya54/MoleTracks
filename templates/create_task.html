@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h3>Create Task</h3>
+  <form method="post">
+    <div class="mb-3">
+      <label class="form-label">Title</label>
+      <input name="title" class="form-control">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Description</label>
+      <textarea name="description" class="form-control"></textarea>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Due (optional)</label>
+      <input name="due" type="datetime-local" class="form-control">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Assign to (optional)</label>
+      <select name="person_id" class="form-select">
+        <option value="">Unassigned</option>
+        {% for p in people %}
+          <option value="{{ p.id }}">{{ p.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Or create a new person</label>
+      <input name="new_person_name" class="form-control" placeholder="Enter name to create new person">
+    </div>
+    <button class="btn btn-primary">Create</button>
+  </form>
+
+{% endblock %}
